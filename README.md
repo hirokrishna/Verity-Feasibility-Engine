@@ -61,3 +61,14 @@ Instead of just nagging the user with empty notifications, Verity's interface st
 * **Google Gemini API (`gemini-1.5-flash` / `gemini-2.5-flash`):** Used server-side to digest specific task metrics and custom descriptions. The API utilizes structured JSON schemas (`responseMimeType: "application/json"`) to ensure clean, structured data objects are delivered back to the UI without loose formatting.
 * **Google AI Studio Build Mode:** Utilized as the rapid prototyping workspace to manage app logic, prompt engineering templates, and environment variables natively in a browser environment.
 * **Google Cloud Run (Starter Tier):** Used to compile the application files natively into a containerized, live production URL managed securely directly through Google AI Studio's cloud pipeline.
+
+
+💡 Problem It Solves:
+Most traditional productivity tools operate passively—they simply log tasks and deadlines without warning the user when a plan has mathematically slipped into being impossible. Verity actively solves this by shifting from a rigid task manager to a dynamic "feasibility engine." It continuously analyzes a user's logged progress percentage against the time remaining using a transparent, auditable risk formula. The moment a task drops into a critical danger threshold (<40%), the application moves past standard nagging notifications; it proactively uses generative AI to execute real-time triage by offering immediate, editable scope-cut solutions and tone-matched email extension drafts to prevent missed deadlines before they happen.
+
+🛠️ Challenges Faced:
+CORS & Real-Time API Key Constraints: Encountered initial browser security blocks (CORS) when attempting direct frontend API requests to Google's server architecture via the newer, upgraded Google AI Studio secure key strings (the authentication key format starting with the AQ. prefix).
+
+Google AI Studio Dynamic Alignment: Navigating Google AI Studio's Build Mode interface as a beginner to ensure that code generated natively inside the browser environment cleanly aligned with our structural modular local files (index.html, style.css, app.js).
+
+API Demand Fluctuations (503 Errors): Managed temporary server-side traffic bottlenecks (503 Unavailable responses) caused by high regional demand on the Gemini model endpoints during the hackathon workspace rush, requiring the design of structured local code try-catch block fallbacks.
