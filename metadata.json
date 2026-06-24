@@ -1,0 +1,6 @@
+{
+  "name": "Verity",
+  "description": "Predictive continuous deadline feasibility analyzer with engineering-utility style and dynamic task rescue plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
